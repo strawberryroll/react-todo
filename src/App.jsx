@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import styles from "./App.module.css";
 import Item from "./components/Item";
 import Header from "./components/Header";
@@ -8,12 +8,10 @@ import LightModeProvider from "./context/LightModeProvider";
 
 function App() {
     const [text, setText] = useState("");
-    const [todo, setTodo] = useState([
-        { text: "짜장면 먹기", id: 0 },
-        { text: "떡볶이 먹기", id: 1 },
-    ]);
+    const [todo, setTodo] = useState([]);
     const [checked, setChecked] = useState([]);
     const [filter, setFilter] = useState("All");
+    const [isInitial, setIsInitial] = useState(false);
 
     const handleDelete = (id) => {
         setTodo((prev) => prev.filter((obj) => id !== obj.id));
@@ -34,6 +32,40 @@ function App() {
         else if (filter === "Completed")
             return todo.filter((obj) => checked.includes(obj.id));
     };
+
+    useEffect(() => {
+        const todoSaved = localStorage.getItem("todo");
+        const checkSaved = localStorage.getItem("checked");
+
+        if (todoSaved) {
+            setTodo(JSON.parse(todoSaved));
+        } else {
+            const initialTodo = [
+                { text: "짜장면 먹기", id: 0 },
+                { text: "떡볶이 먹기", id: 1 },
+            ];
+            localStorage.setItem("todo", JSON.stringify(initialTodo));
+            setTodo(initialTodo);
+        }
+
+        if (checkSaved) {
+            setChecked(JSON.parse(checkSaved));
+        }
+
+        setIsInitial(true);
+    }, []);
+
+    useEffect(() => {
+        if (isInitial) {
+            localStorage.setItem("todo", JSON.stringify(todo));
+        }
+    }, [todo, isInitial]);
+
+    useEffect(() => {
+        if (isInitial) {
+            localStorage.setItem("checked", JSON.stringify(checked));
+        }
+    }, [checked, isInitial]);
 
     return (
         <LightModeProvider>
