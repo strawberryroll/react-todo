@@ -3,7 +3,7 @@ import styles from "./Header.module.css";
 import { IoMdSunny } from "react-icons/io";
 import { LightModeContext } from "../context/LightModeContext";
 
-export default function Header({ setFilter }) {
+export default function Header({ filter, setFilter }) {
     const { lightMode, toggleLightMode } = useContext(LightModeContext);
 
     return (
@@ -20,19 +20,41 @@ export default function Header({ setFilter }) {
             />
             <div>
                 <button
-                    className={styles.button}
+                    className={[
+                        styles.button,
+                        filter === "All" && styles.bottomLine,
+                        filter === "All" && lightMode && styles.lightModeLine,
+                    ]
+                        .filter(Boolean)
+                        .join(" ")}
                     onClick={() => setFilter("All")}
                 >
                     All
                 </button>
                 <button
-                    className={styles.button}
+                    className={[
+                        styles.button,
+                        filter === "Active" && styles.bottomLine,
+                        filter === "Active" &&
+                            lightMode &&
+                            styles.lightModeLine,
+                    ]
+                        .filter(Boolean)
+                        .join(" ")}
                     onClick={() => setFilter("Active")}
                 >
                     Active
                 </button>
                 <button
-                    className={styles.button}
+                    className={[
+                        styles.button,
+                        filter === "Completed" && styles.bottomLine,
+                        filter === "Completed" &&
+                            lightMode &&
+                            styles.lightModeLine,
+                    ]
+                        .filter(Boolean)
+                        .join(" ")}
                     onClick={() => setFilter("Completed")}
                 >
                     Completed

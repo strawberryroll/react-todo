@@ -32,3 +32,11 @@
     background-color: #f5f5f5;
     border-bottom: 1px solid #e6e6e6;
 }
+
+.bottomLine {
+    border-bottom: 1.7px solid #fff;
+}
+
+.lightModeLine {
+    border-bottom: 1.7px solid gray;
+}

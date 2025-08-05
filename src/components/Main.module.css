@@ -4,6 +4,7 @@
     width: 100%;
     height: 74%;
     padding-top: 15px;
+    overflow: auto;
 }
 
 .lightColor {

@@ -14,7 +14,14 @@ export default function Item({ text, onDelete, onCheck, checked }) {
                     checked={checked}
                     onChange={(e) => onCheck(e.target.checked)}
                 />
-                <label style={{ color: lightMode ? "#000" : "" }}>{text}</label>
+                <label
+                    style={{
+                        color: checked ? "gray" : lightMode ? "#000" : "",
+                        textDecoration: checked ? "line-through" : "",
+                    }}
+                >
+                    {text}
+                </label>
             </div>
             <RiDeleteBin6Line
                 onClick={onDelete}

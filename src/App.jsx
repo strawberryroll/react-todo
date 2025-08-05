@@ -39,7 +39,7 @@ function App() {
         <LightModeProvider>
             <div className={styles.ground}>
                 <div className={styles.container}>
-                    <Header setFilter={setFilter} />
+                    <Header filter={filter} setFilter={setFilter} />
 
                     <Main
                         handleFilter={handleFilter}
