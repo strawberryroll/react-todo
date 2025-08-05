@@ -1,6 +1,7 @@
-import React from "react";
+import React, { useContext } from "react";
 import Item from "./Item";
 import styles from "./Main.module.css";
+import { LightModeContext } from "../context/LightModeContext";
 
 export default function Main({
     handleFilter,
@@ -8,8 +9,14 @@ export default function Main({
     handleDelete,
     checked,
 }) {
+    const { lightMode } = useContext(LightModeContext);
+
     return (
-        <div className={styles.container}>
+        <div
+            className={`${styles.container} ${
+                lightMode ? styles.lightColor : ""
+            }`}
+        >
             {handleFilter().map((obj) => (
                 <Item
                     key={obj.id}

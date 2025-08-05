@@ -4,6 +4,7 @@ import Item from "./components/Item";
 import Header from "./components/Header";
 import Main from "./components/Main";
 import Bottom from "./components/Bottom";
+import LightModeProvider from "./context/LightModeProvider";
 
 function App() {
     const [text, setText] = useState("");
@@ -35,20 +36,22 @@ function App() {
     };
 
     return (
-        <div className={styles.ground}>
-            <div className={styles.container}>
-                <Header setFilter={setFilter} />
+        <LightModeProvider>
+            <div className={styles.ground}>
+                <div className={styles.container}>
+                    <Header setFilter={setFilter} />
 
-                <Main
-                    handleFilter={handleFilter}
-                    handleCheck={handleCheck}
-                    handleDelete={handleDelete}
-                    checked={checked}
-                />
+                    <Main
+                        handleFilter={handleFilter}
+                        handleCheck={handleCheck}
+                        handleDelete={handleDelete}
+                        checked={checked}
+                    />
 
-                <Bottom text={text} setText={setText} setTodo={setTodo} />
+                    <Bottom text={text} setText={setText} setTodo={setTodo} />
+                </div>
             </div>
-        </div>
+        </LightModeProvider>
     );
 }
 

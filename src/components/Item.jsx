@@ -1,8 +1,11 @@
-import React from "react";
+import React, { useContext } from "react";
 import styles from "./Item.module.css";
 import { RiDeleteBin6Line } from "react-icons/ri";
+import { LightModeContext } from "../context/LightModeContext";
 
 export default function Item({ text, onDelete, onCheck, checked }) {
+    const { lightMode } = useContext(LightModeContext);
+
     return (
         <div className={styles.item}>
             <div>
@@ -11,9 +14,14 @@ export default function Item({ text, onDelete, onCheck, checked }) {
                     checked={checked}
                     onChange={(e) => onCheck(e.target.checked)}
                 />
-                <label>{text}</label>
+                <label style={{ color: lightMode ? "#000" : "" }}>{text}</label>
             </div>
-            <RiDeleteBin6Line onClick={onDelete} className={styles.bin} />
+            <RiDeleteBin6Line
+                onClick={onDelete}
+                className={`${styles.bin} ${
+                    lightMode ? styles.lightColor : ""
+                }`}
+            />
         </div>
     );
 }

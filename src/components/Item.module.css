@@ -24,3 +24,7 @@ input[type="checkbox"] {
     height: 17px;
     accent-color: #ef852e;
 }
+
+.lightColor {
+    color: #42434e;
+}

@@ -1,9 +1,15 @@
-import React from "react";
+import React, { useContext } from "react";
 import styles from "./Bottom.module.css";
+import { LightModeContext } from "../context/LightModeContext";
 
 export default function Bottom({ text, setText, setTodo }) {
+    const { lightMode } = useContext(LightModeContext);
     return (
-        <div className={styles.container}>
+        <div
+            className={`${styles.container} ${
+                lightMode ? styles.lightColor : ""
+            }`}
+        >
             <input
                 className={styles.input}
                 type="text"
