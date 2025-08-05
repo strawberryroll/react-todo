@@ -1,12 +1,15 @@
 import { useState } from "react";
-import "./App.css";
+import styles from "./App.module.css";
 import Item from "./components/Item";
+import Header from "./components/Header";
+import Main from "./components/Main";
+import Bottom from "./components/Bottom";
 
 function App() {
     const [text, setText] = useState("");
     const [todo, setTodo] = useState([
-        { text: "공부하기", id: 0 },
-        { text: "밥먹기", id: 1 },
+        { text: "짜장면 먹기", id: 0 },
+        { text: "떡볶이 먹기", id: 1 },
     ]);
     const [checked, setChecked] = useState([]);
     const [filter, setFilter] = useState("All");
@@ -31,48 +34,21 @@ function App() {
             return todo.filter((obj) => checked.includes(obj.id));
     };
 
-    console.log(checked);
-
     return (
-        <>
-            <div>
-                <button onClick={() => setFilter("All")}>All</button>
-                <button onClick={() => setFilter("Active")}>Active</button>
-                <button onClick={() => setFilter("Completed")}>
-                    Completed
-                </button>
-            </div>
-            <div className="item-box">
-                {handleFilter().map((obj) => (
-                    <Item
-                        key={obj.id}
-                        text={obj.text}
-                        onDelete={() => handleDelete(obj.id)}
-                        onCheck={(isChecked) => handleCheck(obj.id, isChecked)}
-                        checked={checked.includes(obj.id)}
-                    />
-                ))}
-            </div>
-            <div>
-                <input
-                    type="text"
-                    placeholder="Add Todo"
-                    value={text}
-                    onChange={(e) => setText(e.target.value)}
+        <div className={styles.ground}>
+            <div className={styles.container}>
+                <Header setFilter={setFilter} />
+
+                <Main
+                    handleFilter={handleFilter}
+                    handleCheck={handleCheck}
+                    handleDelete={handleDelete}
+                    checked={checked}
                 />
-                <button
-                    type="button"
-                    onClick={() =>
-                        setTodo((prev) => [
-                            ...prev,
-                            { text: text, id: Date.now() },
-                        ])
-                    }
-                >
-                    Add
-                </button>
+
+                <Bottom text={text} setText={setText} setTodo={setTodo} />
             </div>
-        </>
+        </div>
     );
 }
 

@@ -1,0 +1,29 @@
+.container {
+    box-sizing: border-box;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    background-color: #1a1c34;
+    border-top-left-radius: 15px;
+    border-top-right-radius: 15px;
+    border-bottom: 1px solid #3c3f4f;
+    height: 20%;
+}
+
+.button {
+    border: none;
+    background-color: transparent;
+    font-weight: 700;
+    font-size: 16px;
+    color: #e79052;
+}
+
+.button:hover {
+    cursor: pointer;
+}
+
+.sunny:hover {
+    cursor: pointer;
+}
