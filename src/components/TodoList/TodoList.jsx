@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import AddTodo from "../AddTodo";
+import Todo from "../Todo/Todo";
 
 export default function TodoList() {
     const [todos, setTodos] = useState([
@@ -14,11 +15,28 @@ export default function TodoList() {
         ]);
     };
 
+    const handleUpdate = (updated) => {
+        console.log(updated);
+
+        setTodos(
+            todos.map((todo) => (todo.id === updated.id ? updated : todo))
+        );
+    };
+
+    const handleDelete = (deleted) => {
+        setTodos(todos.filter((todo) => deleted.id !== todo.id));
+    };
+
     return (
         <section>
             <ul>
                 {todos.map((item) => (
-                    <li key={item.id}>{item.text}</li>
+                    <Todo
+                        key={item.id}
+                        todo={item}
+                        onUpdate={handleUpdate}
+                        onDelete={handleDelete}
+                    />
                 ))}
             </ul>
             <AddTodo onAdd={handleAdd} />
