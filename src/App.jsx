@@ -5,6 +5,7 @@ import Header from "./components/Header";
 import Main from "./components/Main";
 import Bottom from "./components/Bottom";
 import LightModeProvider from "./context/LightModeProvider";
+import TodoList from "./components/TodoList/TodoList";
 
 function App() {
     const [text, setText] = useState("");
@@ -68,22 +69,23 @@ function App() {
     }, [checked, isInitial]);
 
     return (
-        <LightModeProvider>
-            <div className={styles.ground}>
-                <div className={styles.container}>
-                    <Header filter={filter} setFilter={setFilter} />
+        // <LightModeProvider>
+        //     <div className={styles.ground}>
+        //         <div className={styles.container}>
+        //             <Header filter={filter} setFilter={setFilter} />
 
-                    <Main
-                        handleFilter={handleFilter}
-                        handleCheck={handleCheck}
-                        handleDelete={handleDelete}
-                        checked={checked}
-                    />
+        //             <Main
+        //                 handleFilter={handleFilter}
+        //                 handleCheck={handleCheck}
+        //                 handleDelete={handleDelete}
+        //                 checked={checked}
+        //             />
 
-                    <Bottom text={text} setText={setText} setTodo={setTodo} />
-                </div>
-            </div>
-        </LightModeProvider>
+        //             <Bottom text={text} setText={setText} setTodo={setTodo} />
+        //         </div>
+        //     </div>
+        // </LightModeProvider>
+        <TodoList />
     );
 }
 
