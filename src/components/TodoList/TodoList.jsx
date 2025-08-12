@@ -1,13 +1,14 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import AddTodo from "../AddTodo/AddTodo";
 import Todo from "../Todo/Todo";
 import styles from "./TodoList.module.css";
 
 export default function TodoList({ filter }) {
-    const [todos, setTodos] = useState([
+    const initialTodos = [
         { text: "장보기", id: "123", status: "active" },
         { text: "공부하기", id: "345", status: "active" },
-    ]);
+    ];
+    const [todos, setTodos] = useState(() => readTodosFromLocalStorage());
 
     const handleAdd = (todo) => {
         setTodos((prev) => [
@@ -26,6 +27,16 @@ export default function TodoList({ filter }) {
         setTodos(todos.filter((todo) => deleted.id !== todo.id));
     };
 
+    useEffect(() => {
+        if (localStorage.getItem("todos") === null) {
+            setTodos(initialTodos);
+        }
+    }, []);
+
+    useEffect(() => {
+        localStorage.setItem("todos", JSON.stringify(todos));
+    }, [todos]);
+
     const filtered = getFilteredItems(todos, filter);
 
     return (
@@ -43,6 +54,11 @@ export default function TodoList({ filter }) {
             <AddTodo onAdd={handleAdd} />
         </section>
     );
+}
+
+function readTodosFromLocalStorage() {
+    const todos = localStorage.getItem("todos");
+    return todos ? JSON.parse(todos) : [];
 }
 
 function getFilteredItems(todos, filter) {
