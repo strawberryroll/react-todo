@@ -6,7 +6,7 @@ import styles from "./TodoList.module.css";
 export default function TodoList({ filter }) {
     const initialTodos = [
         { text: "장보기", id: "123", status: "active" },
-        { text: "공부하기", id: "345", status: "active" },
+        { text: "아침먹기", id: "345", status: "active" },
     ];
     const [todos, setTodos] = useState(() => readTodosFromLocalStorage());
 
